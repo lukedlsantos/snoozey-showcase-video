@@ -1,0 +1,23 @@
+{
+  "$comment": "Copy to showcase.config.json in your working folder and change the selectors and times. Schema: references/config.md. Check it with: node <skill>/scripts/validate-config.mjs",
+  "url": "http://127.0.0.1:8765/",
+  "viewport": { "width": 1440, "height": 810, "dpr": 2 },
+  "introSeconds": 9.6,
+  "sections": [
+    { "selector": "#about", "scroll": 3, "hold": 2.5, "ease": "sine" },
+    { "selector": "#services", "scroll": 3, "hold": 6.5, "ease": "sine", "align": "center" },
+    { "selector": "#work", "scroll": 3, "hold": 3, "ease": "sine" },
+    { "selector": "#pricing", "scroll": 3, "hold": 5.5, "ease": "sine" },
+    { "selector": "#contact", "scroll": 3, "hold": 2, "ease": "io" },
+    { "selector": "@bottom", "scroll": 2.5, "hold": 3, "ease": "io" }
+  ],
+  "hovers": [
+    { "selector": "#services .card:nth-child(2)", "startAt": 18.4, "glideSeconds": 1.8, "holdSeconds": 3.5 },
+    { "selector": "#pricing .plan:nth-child(2)", "startAt": 34.0, "glideSeconds": 1.5, "holdSeconds": 3.5 }
+  ],
+  "blur": ["#pricing .price"],
+  "hide": [],
+  "accent": "#c8784a",
+  "phone": { "startOffsetSeconds": 8, "scrollSeconds": 26 },
+  "watch": null
+}

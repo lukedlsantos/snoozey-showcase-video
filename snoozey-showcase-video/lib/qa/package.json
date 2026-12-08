@@ -1,0 +1,13 @@
+{
+  "name": "snoozey-qa",
+  "private": true,
+  "type": "module",
+  "description": "Headless Chrome helpers used by the skill scripts.",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "axe-core": "^4.10.0",
+    "pngjs": "^7.0.0",
+    "puppeteer-core": "^23.11.1"
+  }
+}

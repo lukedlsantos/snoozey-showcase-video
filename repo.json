@@ -1,0 +1,13 @@
+{
+  "name": "snoozey-showcase-video",
+  "description": "Claude Code skill that turns a finished website into a cinematic 4K 60 fps showcase video.",
+  "topics": [
+    "claude-code",
+    "agent-skills",
+    "video",
+    "ffmpeg",
+    "puppeteer",
+    "portfolio",
+    "web-design"
+  ]
+}

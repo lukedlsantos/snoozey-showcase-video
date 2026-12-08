@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- The film's stage: a dark room with a slow glow in the accent colour, a browser window (A, B) and a phone (P)
+     with a blurred ghost of the desktop behind it, a vignette, moving grain and a fade. render.mjs sets
+     --accent ("r,g,b" from the config), --content-h and --win-top (from the viewport's aspect ratio). -->
+<style>
+:root{--accent:200,120,74;--content-h:900px;--win-top:-490px}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0b0c0d}
+#bg{position:absolute;inset:0;background:radial-gradient(60% 70% at var(--gx,60%) var(--gy,40%),rgba(var(--accent),.22),rgba(var(--accent),0) 70%),radial-gradient(80% 80% at 50% 50%,#17181a,#0b0c0d 75%)}
+.shot{position:absolute;inset:0;perspective:2600px;opacity:0}
+.cam{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.win{position:absolute;left:-800px;top:var(--win-top);width:1600px;border-radius:14px;overflow:hidden;background:#101113;box-shadow:0 60px 140px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08)}
+.bar{height:40px;background:#1c1d20;display:flex;align-items:center;gap:8px;padding-left:16px;border-bottom:1px solid rgba(255,255,255,.06)}
+.bar i{width:13px;height:13px;border-radius:50%;display:grid;place-items:center;font:700 9px/1 -apple-system,Helvetica,Arial;color:rgba(0,0,0,.55);font-style:normal;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.25)}
+.bar .r{background:#FF5F57}.bar .y{background:#FEBC2E}.bar .g{background:#28C840}
+.content{position:relative;width:1600px;height:var(--content-h);overflow:hidden}
+.content img.f{display:block;width:1600px;height:var(--content-h)}
+.cur{position:absolute;left:0;top:0;width:0;height:0;z-index:3;opacity:0}
+.cur svg{position:absolute;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.cur .arrow{left:-2px;top:-2px}.cur .hand{left:-10px;top:-3px}
+.phone{position:absolute;left:-222px;top:-464px;width:416px;border-radius:62px;padding:14px;background:#1a1b1d;box-shadow:0 70px 140px rgba(0,0,0,.8),inset 0 0 0 2px #333,0 0 0 1px rgba(255,255,255,.1)}
+.phone .scr{border-radius:48px;overflow:hidden;position:relative}
+.phone .scr img{display:block;width:100%}
+.phone .isl{position:absolute;top:14px;left:50%;width:118px;height:34px;margin-left:-59px;background:#000;border-radius:20px;z-index:2}
+#ghost{position:absolute;inset:-40px;filter:blur(18px) brightness(.35);opacity:0}
+#ghost img{width:100%;height:100%;object-fit:cover}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.5))}
+#grain{position:absolute;left:-50%;top:-50%;width:200%;height:200%;opacity:.06;mix-blend-mode:overlay}
+#fade{position:absolute;inset:0;background:#000;opacity:1}
+</style></head><body>
+<div id="bg"></div><div id="ghost"><img></div>
+<template id="tw"><div class="cam"><div class="win"><div class="bar"><i class="r">×</i><i class="y">–</i><i class="g">+</i></div><div class="content"><img class="f"><div class="cur">
+<svg class="arrow" width="28" height="40" viewBox="0 0 14 20"><path d="M1 1 L1 16 L4.6 12.6 L7.2 18.6 L9.6 17.6 L7 11.8 L12 11.8 Z" fill="#000" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg>
+<svg class="hand" width="30" height="34" viewBox="0 0 15 17" style="display:none"><path d="M5 1.2c.7 0 1.2.5 1.2 1.2v5.2l.2-1.1c.6-.4 1.5-.2 1.8.5l.1.6.3-.4c.6-.3 1.4-.1 1.7.5l.1.5.3-.2c.7-.2 1.4.2 1.5.9v3.9c0 2.4-1.6 4.1-4 4.1H7.2c-1.4 0-2.4-.6-3.1-1.7L1.6 9.6c-.4-.7-.1-1.4.5-1.7.6-.3 1.2-.1 1.6.4l.1.1V2.4c0-.7.5-1.2 1.2-1.2z" fill="#fff" stroke="#000" stroke-width=".9"/></svg>
+</div></div></div></div></template>
+<div class="shot" id="A"></div><div class="shot" id="B"></div>
+<div class="shot" id="P"><div class="cam"><div class="phone"><div class="scr"><div class="isl"></div><img></div></div></div></div>
+<div id="vig"></div><canvas id="grain" width="512" height="512"></canvas><div id="fade"></div>
+<script>
+for (const id of ['A','B']) document.getElementById(id).appendChild(document.getElementById('tw').content.cloneNode(true));
+const g=document.getElementById('grain').getContext('2d'),d=g.createImageData(512,512);
+for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);
+</script></body></html>
